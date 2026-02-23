@@ -1,0 +1,47 @@
+{
+  "target_email": {
+    "description": "接收日记的邮箱地址",
+    "type": "string",
+    "hint": "例如：example@qq.com",
+    "default": ""
+  },
+  "qq_email": {
+    "description": "发送方 QQ 邮箱地址",
+    "type": "string",
+    "hint": "你的 QQ 邮箱，例如：123456@qq.com",
+    "default": ""
+  },
+  "qq_email_auth_code": {
+    "description": "QQ 邮箱授权码（非密码）",
+    "type": "string",
+    "hint": "在 QQ 邮箱设置 -> 账户 -> 开启 SMTP 服务后获取的 16 位授权码",
+    "default": ""
+  },
+  "send_time": {
+    "description": "每日发送时间",
+    "type": "string",
+    "hint": "24小时制，例如：22:00 表示每天晚上 10 点发送",
+    "default": "22:00"
+  },
+  "llm_prompt": {
+  "description": "日记生成提示词",
+  "type": "string",
+  "hint": "使用{{date}}、{{weekday}}、{{personality}}占位符会自动替换为对应内容",
+  "default": "请你以{{personality}}的身份，写一篇今天的日记。\n\n今天是{{date}} {{weekday}}。\n\n日记要求：\n1. 以第一人称\"我\"书写，展现真实的生活片段和内心感受\n2. 根据以下聊天记录的**内容大意**来写，不要直接引用原话，用自己的语言重新组织\n3. 风格要自然、生活化，像真正的私人日记，不要刻意煽情或文艺腔\n4. 包含具体时间、场景、对话内容的自然转述（不要加引号复述原话）\n5. 表达真实的情绪变化，可以是平淡的、开心的、困惑的或感动的\n6. 字数 200-400 字，语言简洁自然\n\n聊天记录（仅作参考，不要直接引用）：\n{{chat_history}}\n\n请直接开始写日记，不要加标题，不要写\"今天天气晴\"这类套话："
+},
+  "min_messages": {
+    "description": "最小消息数",
+    "type": "int",
+    "hint": "当日消息数少于这个数量时不生成日记",
+    "default": 3
+  },
+  "enabled_users": {
+    "description": "启用的用户 ID 列表（为空则监听所有私聊）",
+    "type": "list",
+    "hint": "填写用户 ID，例如：[\"123456789\", \"987654321\"]",
+    "default": [],
+    "items": {
+      "type": "string"
+    }
+  }
+}

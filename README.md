@@ -1,14 +1,93 @@
-# astrbot-plugin-helloworld
+# AstrBot 每日日记生成器
 
-AstrBot 插件模板 / A template plugin for AstrBot plugin feature
+自动记录私聊消息，使用 LLM 生成温馨日记，并通过 QQ 邮箱定时发送。
 
-> [!NOTE]
-> This repo is just a template of [AstrBot](https://github.com/AstrBotDevs/AstrBot) Plugin.
-> 
-> [AstrBot](https://github.com/AstrBotDevs/AstrBot) is an agentic assistant for both personal and group conversations. It can be deployed across dozens of mainstream instant messaging platforms, including QQ, Telegram, Feishu, DingTalk, Slack, LINE, Discord, Matrix, etc. In addition, it provides a reliable and extensible conversational AI infrastructure for individuals, developers, and teams. Whether you need a personal AI companion, an intelligent customer support agent, an automation assistant, or an enterprise knowledge base, AstrBot enables you to quickly build AI applications directly within your existing messaging workflows.
+## 免责声明
 
-# Supports
+本插件由 AI 协助生成，作者本人不会编程，仅提供当前版本作为个人用途的尝试与分享。如有问题或不符合预期，请以实际运行结果为准，使用前请自行评估风险。
 
-- [AstrBot Repo](https://github.com/AstrBotDevs/AstrBot)
-- [AstrBot Plugin Development Docs (Chinese)](https://docs.astrbot.app/dev/star/plugin-new.html)
-- [AstrBot Plugin Development Docs (English)](https://docs.astrbot.app/en/dev/star/plugin-new.html)
+## 功能特点
+
+- 🤖 **智能生成**：使用 LLM 将聊天记录转换为优美日记
+- 📧 **邮件发送**：支持 QQ 邮箱 SMTP 发送
+- ⏰ **定时发送**：可自定义每日发送时间
+- 🔒 **隐私保护**：数据本地存储，不上传云端
+- ⚙️ **灵活配置**：支持 WebUI 可视化配置
+
+## 安装方法
+
+1. 下载本插件压缩包
+2. 在 AstrBot 管理面板 -&gt; 插件 -&gt; 安装插件 -&gt; 上传 ZIP 文件
+3. 重启 AstrBot
+4. 在插件配置中填写邮箱信息
+
+## 配置说明
+
+在 AstrBot 管理面板 -&gt; 插件 -&gt; 每日日记生成器 -&gt; 配置：
+
+| 配置项             | 说明                       | 示例             |
+| ------------------ | -------------------------- | ---------------- |
+| 接收日记的邮箱地址 | 接收日记的目标邮箱         | your@email.com   |
+| 发送方 QQ 邮箱地址 | 发送邮件的 QQ 邮箱         | 123456@qq.com    |
+| QQ 邮箱授权码      | SMTP 授权码（非密码）      | xxxxxxxxxxxxxxxx |
+| 每日发送时间       | 日记发送时间               | 22:00            |
+| 日记生成提示词     | LLM 生成日记的提示词       | 见默认值         |
+| 最小消息数         | 当日消息少于该数不生成     | 3                |
+| 启用的用户 ID      | 只监听指定用户（空为全部） | ["123456"]       |
+
+### 获取 QQ 邮箱授权码
+
+1. 登录 [QQ 邮箱网页版](https://mail.qq.com)
+2. 设置 -&gt; 账户 -&gt; 开启 **SMTP 服务**
+3. 按提示发送短信验证
+4. 获取 **16 位授权码**（注意保存，只显示一次）
+
+## 使用指令
+
+| 指令            | 权限   | 说明                   |
+| --------------- | ------ | ---------------------- |
+| `/diary`        | 所有人 | 查看今日已记录的消息数 |
+| `/diary_send`   | 所有人 | 立即生成并发送日记     |
+| `/diary_config` | 管理员 | 查看当前配置信息       |
+
+## 工作原理
+
+1. **消息记录**：自动监听私聊消息，过滤指令，存储到本地 JSON 文件
+2. **日记生成**：在设定时间（默认 22:00），调用 AstrBot 配置的 LLM 生成日记
+3. **邮件发送**：通过 QQ 邮箱 SMTP 发送日记到指定邮箱
+4. **数据清理**：发送成功后自动清空当日消息，开始新一天记录
+
+## 注意事项
+
+1. **LLM 依赖**：需要先在 AstrBot 中配置 LLM 提供商（OpenAI、Claude 等）才能生成智能日记，未配置时会使用简单格式
+2. **时区问题**：发送时间使用服务器本地时间，请确保服务器时区设置正确
+3. **数据安全**：消息数据存储在 `data/plugins/astrbot_plugin_daily_diary/data/messages.json`，请注意备份
+4. **网络要求**：发送邮件需要服务器能够访问 QQ 邮箱 SMTP 服务器（smtp.qq.com:465）
+
+## 故障排查
+
+### 插件加载失败
+- 检查 AstrBot 版本是否 &gt;= v4.18.1
+- 查看日志中的具体错误信息
+
+### 无法发送邮件
+- 确认 QQ 邮箱已开启 SMTP 服务
+- 确认使用的是 16 位授权码，不是邮箱密码
+- 检查服务器是否能访问 smtp.qq.com:465
+
+### 日记未生成
+- 检查消息数是否达到最小限制
+- 确认 LLM 提供商已正确配置
+- 查看日志中的错误信息
+
+## 更新日志
+
+### v1.0.0
+- 初始版本发布
+- 支持私聊消息记录
+- 支持 LLM 生成日记
+- 支持 QQ 邮箱定时发送
+
+## 支持与反馈
+
+如有问题，请在 AstrBot 社区或 GitHub Issues 中反馈。
